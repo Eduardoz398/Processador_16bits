@@ -33,11 +33,10 @@ module datapath_tb;
     // VCD para visualização de formas de onda
     initial begin
         $dumpfile("ondas.vcd");
-        $dumpvars(0, datapath_tb);   // CORRIGIDO: linha única, nome correto do módulo
+        $dumpvars(0, datapath_tb);   
     end
 
     initial begin
-        // ---------- Reset ----------
         clk    = 0;
         rst    = 1;
         immed  = 16'h0000;
@@ -50,7 +49,7 @@ module datapath_tb;
 
         #10 rst = 0;
 
-        // ---------- Ciclo 1: R3 = 12 (0x000C) ----------
+        
         Rd_wr  = 1;
         Rd_sel = 3'd3;
         immed  = 16'h000C;
@@ -58,7 +57,7 @@ module datapath_tb;
 
         #10;
 
-        // ---------- Ciclo 2: R4 = 3 (0x0003) ----------
+        
         Rd_sel = 3'd4;
         immed  = 16'h0003;
         RF_sel = 2'd2;   // seleciona imediato para escrita
@@ -77,7 +76,6 @@ module datapath_tb;
        
         RF_sel = 2'd3;
 
-        // ---------- Fim ----------
         Rd_wr = 0;
         #20;
 

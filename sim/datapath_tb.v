@@ -27,10 +27,8 @@ module datapath_tb;
         .dout   (dout)
     );
 
-    // Clock de 10 ns
     always #5 clk = ~clk;
 
-    // VCD para visualização de formas de onda
     initial begin
         $dumpfile("ondas.vcd");
         $dumpvars(0, datapath_tb);   
@@ -49,7 +47,10 @@ module datapath_tb;
 
         #10 rst = 0;
 
+<<<<<<< Updated upstream
         
+=======
+>>>>>>> Stashed changes
         Rd_wr  = 1;
         Rd_sel = 3'd3;
         immed  = 16'h000C;
@@ -57,7 +58,10 @@ module datapath_tb;
 
         #10;
 
+<<<<<<< Updated upstream
         
+=======
+>>>>>>> Stashed changes
         Rd_sel = 3'd4;
         immed  = 16'h0003;
         RF_sel = 2'd2;   // seleciona imediato para escrita

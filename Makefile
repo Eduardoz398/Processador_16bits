@@ -1,18 +1,19 @@
-# Makefile para compilação e simulação de Verilog usando o Vivado
 TOP_MODULE = datapath
 
-# 1. Altere aqui para o nome do módulo do seu arquivo de Testbench
+# 1. Nome do módulo do Testbench
 TB_MODULE = datapath_tb
 
-# 2. Nome do snapshot que o Vivado vai gerar
+# 2. Nome do snapshot
 SNAPSHOT = sim_snapshot
 
-# 3. Pega automaticamente todos os arquivos .v na pasta atual
-SRC = $(wildcard *.v)
+# 3. Pega automaticamente todos os arquivos .v nas pastas
+SRC = $(wildcard rtl/*.v) \
+      $(wildcard rtl/components/*.v) \
+      $(wildcard sim/*.v)
 
-.PHONY: all compile elaborate simulate wave clean
+.PHONY: all compile elaborate simulate wave clean rtl
 
-# O comando padrão ao digitar apenas 'make'
+# Default
 all: simulate
 
 compile:
